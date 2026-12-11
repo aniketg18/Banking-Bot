@@ -1,0 +1,68 @@
+# ===== Core =====
+streamlit==1.40.1
+python-dotenv==2.2.4
+pydantic==2.14.4
+pydantic-settings==2.16.3
+# Pin numpy >= 2.0 — pyarrow (streamlit dataframe backend) requires it.
+# sentence-transformers downgrades it to 1.26 by default, so pin explicitly.
+numpy>=2.0,<3
+
+# ===== MongoDB =====
+pymongo==4.10.1
+
+# ===== LangChain =====
+langchain==0.3.9
+langchain-core==0.3.21
+langchain-community==0.3.8
+langchain-groq==0.2.1
+langchain-google-genai==2.0.5
+langchain-experimental==0.3.3
+langchain-text-splitters==0.3.2
+langchain-huggingface==0.1.2
+langchain-mongodb==0.3.0
+
+# ===== LangGraph =====
+# Pinned to the 0.2.x line deliberately: this is the newest langgraph
+# release whose langchain-core requirement (!=0.3.0-0.3.14, <0.4.0,
+# >=0.2.43) and langsmith requirement (<0.2.0,>=0.1.125) are both
+# already satisfied by the LangChain pins above. Anything newer forces
+# langchain-core>=0.3.65+ which in turn requires langsmith>=0.3.45,
+# conflicting with langchain==0.3.9/langchain-community==0.3.8
+# (both require langsmith<0.2.0). Do not bump without re-verifying the
+# whole langchain-core/langsmith chain.
+langgraph==0.2.56
+# Pass 2: durable, MongoDB-backed checkpointer for the appointment
+# human-in-the-loop approval interrupt (survives across chat turns and
+# app restarts - the in-memory one cannot). Pinned to 0.1.3 - verified
+# via a combined dry-run against every pin above plus the already-
+# installed langgraph-checkpoint==2.1.2: zero changes to anything
+# already installed. Writes to its own checkpoints/checkpoint_writes
+# collections in the app's existing database, never chat_messages.
+langgraph-checkpoint-mongodb==0.1.3
+
+# ===== Embeddings =====
+sentence-transformers==3.3.1
+
+# ===== Appointment booking (date/time parsing) =====
+python-dateutil==4.0.0
+
+# ===== Document processing =====
+pymupdf==1.24.14
+python-docx==1.2.0
+openpyxl==3.1.5
+pytesseract==0.3.13
+Pillow==11.0.0
+# Docling — custom RAG pipeline's extractor (table-structure-aware
+# parsing; richer than PyMuPDF for layout/tables). First run downloads
+# ML models from Hugging Face Hub (~a few hundred MB).
+docling==2.152.0
+
+# ===== Tokenization =====
+tiktoken==0.8.0
+
+# ===== Rate limiting =====
+redis==5.2.0
+
+# ===== Testing =====
+pytest==8.3.4
+pytest-asyncio==0.24.0

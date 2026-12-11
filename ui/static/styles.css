@@ -1,0 +1,967 @@
+/* ============================================================
+   Banking RAG Assistant — Streamlit theme overrides
+   Target: match the provided three-panel mock as closely as
+   Streamlit 1.40 permits.
+   ============================================================ */
+
+/* Hide default Streamlit chrome — belt-and-braces: display none AND height 0
+   so no element reserves top space on any page. */
+#MainMenu {visibility: hidden !important;}
+footer {visibility: hidden !important;}
+header[data-testid="stHeader"],
+[data-testid="stHeader"],
+.stApp > header,
+.stAppHeader {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+}
+[data-testid="stSidebarNav"] {display: none !important;}
+[data-testid="collapsedControl"] {display: none !important;}
+[data-testid="stToolbar"],
+[data-testid="stStatusWidget"],
+[data-testid="stDecoration"] {
+    display: none !important;
+    height: 0 !important;
+}
+
+/* -------- Sidebar: dark navy brand panel -------- */
+[data-testid="stSidebar"] {
+    background-color: #1e3a5f !important;
+}
+/* Zero all variants of Streamlit's internal sidebar top padding so the
+   brand block starts at the same pixel row as the main page title. */
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarUserContent"],
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+[data-testid="stSidebar"] * {
+    color: #e2e8f0 !important;
+}
+
+/* Brand header block — padding-top matches main content padding-top (0.75rem) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 0.75rem;
+    margin: 0 0 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brand-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+.brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white !important;
+    line-height: 1.15;
+}
+.brand-subtitle {
+    font-size: 0.85rem;
+    color: #cbd5e1 !important;
+    line-height: 1.1;
+}
+
+/* Sidebar nav buttons */
+[data-testid="stSidebar"] .stButton button {
+    background-color: transparent !important;
+    border: none !important;
+    color: #e2e8f0 !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    padding: 0.65rem 0.9rem !important;
+    margin: 0.15rem 0 !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: background 0.15s ease !important;
+}
+[data-testid="stSidebar"] .stButton button:hover {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background-color: #2563eb !important;
+    color: white !important;
+}
+
+/* -------- Main content — tight to the top, close to the sidebar -------- */
+.main .block-container,
+section[data-testid="stMain"] > div.block-container,
+.stMainBlockContainer,
+[data-testid="stMainBlockContainer"] {
+    padding-top: 0.75rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    max-width: 100% !important;
+}
+
+/* Belt-and-braces — the app shell itself must not add top space */
+.stApp,
+.appview-container,
+[data-testid="stAppViewContainer"] > section {
+    padding-top: 0 !important;
+}
+
+/* Every page's title (st.title) — zero top margin so Upload / Chat / History
+   all align at the same vertical pixel. */
+h1,
+.main h1,
+.stMainBlockContainer h1,
+[data-testid="stMainBlockContainer"] h1 {
+    color: #1e3a5f !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.4rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.2 !important;
+}
+h2, h3 {
+    color: #1e3a5f !important;
+}
+
+/* -------- File uploader as the big drag-drop card -------- */
+[data-testid="stFileUploader"] section {
+    background: #f8fafc !important;
+    border: 2px dashed #94a3b8 !important;
+    border-radius: 14px !important;
+    padding: 2rem 1rem !important;
+    transition: all 0.15s ease;
+}
+[data-testid="stFileUploader"] section:hover {
+    border-color: #2563eb !important;
+    background: #eff6ff !important;
+}
+[data-testid="stFileUploader"] section small {
+    color: #64748b !important;
+}
+
+/* Supported format pills */
+.format-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.format-pill {
+    background: #dbeafe;
+    color: #1e40af !important;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Primary submit button */
+.stButton button[kind="primary"] {
+    background-color: #2563eb !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.2rem !important;
+}
+.stButton button[kind="primary"]:hover {
+    background-color: #1d4ed8 !important;
+}
+
+/* -------- Chat bubbles -------- */
+.chat-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+    width: 100%;
+}
+.chat-row.user {
+    justify-content: flex-end;
+}
+.chat-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white !important;
+    flex-shrink: 0;
+}
+.chat-avatar.user {
+    background: #2563eb;
+    color: white !important;
+}
+.chat-col {
+    display: flex;
+    flex-direction: column;
+    max-width: 75%;
+}
+.chat-row.user .chat-col {
+    align-items: flex-end;
+}
+.chat-sender {
+    font-size: 0.72rem;
+    color: #64748b !important;
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+}
+.chat-row.user .chat-sender {
+    text-align: right;
+}
+.chat-bubble {
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    line-height: 1.45;
+    font-size: 0.93rem;
+    word-wrap: break-word;
+}
+.chat-bubble.assistant {
+    background: #f1f5f9;
+    color: #1f2937 !important;
+    border-top-left-radius: 4px;
+}
+.chat-bubble.user {
+    background: #2563eb;
+    color: white !important;
+    border-top-right-radius: 4px;
+    display: inline-block;
+}
+
+/* Sidebar session buttons on the chat page */
+[data-testid="stColumn"] .stButton button {
+    text-align: left !important;
+    justify-content: flex-start !important;
+}
+
+/* -------- Chat input pinned to the bottom of the viewport -------- */
+[data-testid="stBottomBlockContainer"],
+[data-testid="stChatInput"] {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 100;
+    background: white;
+}
+
+
+
+/* -------- Document cards (Upload page grid) -------- */
+.doc-card {
+    padding: 0.25rem 0;
+}
+.doc-card-title {
+    font-weight: 600;
+    color: #1e3a5f;
+    font-size: 0.98rem;
+    margin-bottom: 0.15rem;
+    word-break: break-all;
+}
+.doc-card-id {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-family: ui-monospace, monospace;
+    margin-bottom: 0.5rem;
+}
+.doc-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.35rem 0 0.4rem;
+}
+.doc-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+.doc-badge.ok    { background: #d1fae5; color: #065f46; }
+.doc-badge.warn  { background: #fef3c7; color: #92400e; }
+.doc-badge.fail  { background: #fee2e2; color: #991b1b; }
+.doc-badge.seed  { background: #dbeafe; color: #1e40af; }
+.doc-badge.info  { background: #e0e7ff; color: #3730a3; }
+.doc-card-times {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+/* Session-active badge */
+.session-badge {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46 !important;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.session-badge::before {
+    content: "● ";
+    color: #10b981;
+}
+
+/* Close chat button */
+.close-chat .stButton button {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+    font-weight: 600 !important;
+}
+
+/* History items */
+.history-item {
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    background: white;
+    transition: all 0.15s ease;
+}
+.history-item:hover {
+    border-color: #2563eb;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.1);
+}
+.history-item.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+.history-title {
+    font-weight: 600;
+    color: #1f2937 !important;
+    margin-bottom: 0.2rem;
+    font-size: 0.95rem;
+}
+.history-meta {
+    font-size: 0.75rem;
+    color: #64748b !important;
+}
+
+/* Search bar */
+[data-testid="stTextInput"] input {
+    border-radius: 10px !important;
+    border: 1px solid #e5e7eb !important;
+    padding: 0.55rem 0.9rem !important;
+}
+
+
+/* ============================================================
+   Chat page — inline header, zero wasted vertical space
+   ============================================================ */
+h2.chat-title-inline {
+    color: #1e3a5f !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 0.5rem 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+h2.chat-title-inline .session-badge {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.75rem;
+    vertical-align: middle;
+}
+
+/* Session rail trash-can button — compact but readable */
+[data-testid="stColumn"] .stButton button[kind="secondary"]:has(> div:only-child) {
+    min-height: 2.1rem !important;
+    padding: 0.3rem 0.4rem !important;
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+}
+
+/* Session open-button labels must stay on ONE line. Narrow column + no-wrap
+   + ellipsis keeps every row the same height. */
+[data-testid="stColumn"] .stButton button p {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+
+/* ============================================================
+   History page - search-result snippets
+   ============================================================ */
+.history-snippet {
+    background: #f8fafc;
+    border-left: 3px solid #2563eb;
+    padding: 0.55rem 0.8rem;
+    border-radius: 6px;
+    margin: 0.4rem 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+.history-snippet-who {
+    font-weight: 600;
+    color: #1e3a5f !important;
+    margin-right: 0.35rem;
+}
+.history-snippet-when {
+    color: #64748b !important;
+    font-size: 0.78rem;
+}
+.history-snippet-text {
+    color: #1f2937 !important;
+    margin-top: 0.2rem;
+    word-wrap: break-word;
+}
+.history-snippet-text mark {
+    background: #fde68a;
+    color: #78350f !important;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+
+/* ============================================================
+   Session-rail collapse toggle (« / »)
+   ============================================================ */
+[data-testid="stButton"] > button[kind="secondary"]#collapse_rail,
+[data-testid="stButton"] > button[kind="secondary"]#expand_rail {
+    min-height: 2.1rem !important;
+    padding: 0.3rem 0 !important;
+    font-size: 1.1rem !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    background: #eef2ff !important;
+    color: #1e3a5f !important;
+    border: 1px solid #c7d2fe !important;
+    font-weight: 700 !important;
+}
+[data-testid="stButton"] > button[kind="secondary"]#collapse_rail:hover,
+[data-testid="stButton"] > button[kind="secondary"]#expand_rail:hover {
+    background: #c7d2fe !important;
+}
+
+
+/* ============================================================
+   Smooth transitions - revised
+   The earlier version animated from opacity 0 AND nested every
+   column with its own animation, which caused a visible "blank
+   frame then pop" flash on page switches. This version:
+     - targets only the ONE outermost content wrapper
+     - starts from opacity 0.55 (content stays visible throughout)
+     - shortens duration to 120ms
+     - removes the nested column animation entirely
+   ============================================================ */
+@keyframes content-ease-in {
+    0%   { opacity: 0.55; transform: translateY(2px); }
+    100% { opacity: 1;    transform: translateY(0); }
+}
+
+[data-testid="stMainBlockContainer"] > div:first-child {
+    animation: content-ease-in 120ms ease-out;
+}
+
+/* Clickable buttons get a subtle press feedback so you feel the
+   click instead of only seeing the state change afterwards. */
+.stButton button {
+    transition: transform 90ms ease, background-color 120ms ease,
+                box-shadow 120ms ease !important;
+}
+.stButton button:active {
+    transform: scale(0.97);
+}
+
+/* Session rail trash-can + collapse toggle: slightly softer border
+   so they don't look like separate chunks after the fade. */
+[data-testid="stButton"] > button[kind="secondary"]#collapse_rail,
+[data-testid="stButton"] > button[kind="secondary"]#expand_rail {
+    transition: background-color 150ms ease, color 150ms ease,
+                border-color 150ms ease, transform 90ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stMainBlockContainer"] > div:first-child {
+        animation: none !important;
+    }
+    .stButton button:active { transform: none; }
+}
+
+
+/* ============================================================
+   Welcome card + quick-start chips (empty-session hero)
+   + suggestion chips (under latest bot bubble)
+   ============================================================ */
+.welcome-card {
+    text-align: center;
+    padding: 1.2rem 1rem 0.4rem;
+    margin: 0.5rem auto 0.4rem;
+    max-width: 720px;
+}
+.welcome-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a5f !important;
+    margin-bottom: 0.35rem;
+}
+.welcome-sub {
+    font-size: 0.9rem;
+    color: #475569 !important;
+    line-height: 1.45;
+}
+
+/* Chip buttons - both welcome chips and suggestion chips use the
+   same visual treatment so the UI feels consistent. They share the
+   same CSS selectors below so we only tune in one place. */
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="welcome_chip_"],
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="suggest_chip_"] {
+    background: #eef2ff !important;
+    color: #1e3a5f !important;
+    border: 1px solid #c7d2fe !important;
+    font-weight: 500 !important;
+    font-size: 0.86rem !important;
+    padding: 0.55rem 0.7rem !important;
+    border-radius: 999px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    transition: all 150ms ease !important;
+    white-space: normal !important;
+    line-height: 1.3 !important;
+}
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="welcome_chip_"]:hover,
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="suggest_chip_"]:hover {
+    background: #c7d2fe !important;
+    border-color: #a5b4fc !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Narrower, inline-feel for suggestion chips (they live right under a
+   bot bubble vs. the hero chips which are standalone). */
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="suggest_chip_"] {
+    font-size: 0.82rem !important;
+    padding: 0.4rem 0.7rem !important;
+    background: white !important;
+    color: #2563eb !important;
+    border: 1px solid #93c5fd !important;
+}
+[data-testid="stButton"] > button[kind="secondary"][data-testid*="suggest_chip_"]:hover {
+    background: #dbeafe !important;
+    color: #1e3a5f !important;
+    border-color: #2563eb !important;
+}
+
+
+/* ============================================================
+   Scroll-fit + viewport-lock
+   ----------------------------------------------------------------
+   The user saw a blue empty strip between the chat container and
+   the chat input. It was Streamlit's iframe wrapper around our
+   auto-scroll ``components.html`` (which wraps the <script> in a
+   ~70-80 px iframe even when height=0 is requested).
+   We collapse it to exactly 0px here, and also force the overall
+   main container to never overflow the viewport so the page never
+   shows a vertical scrollbar.
+   ============================================================ */
+.collapse-component,
+.collapse-component ~ div[data-testid="stCustomComponentV1"],
+.collapse-component + div,
+.collapse-component [data-testid="stCustomComponentV1"] {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+}
+/* Nuke any iframe Streamlit renders for the scroll helper. */
+.collapse-component iframe,
+.collapse-component ~ iframe,
+iframe[title="st.iframe"] {
+    height: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+}
+
+/* Reserve a lane at the bottom of the main block equal to the sticky
+   chat input's height + a small gap. Without this, the bordered cards
+   render at their fixed height but get overlapped by the sticky chat
+   input bar.
+   We do NOT set overflow:hidden on any ancestor - doing so cascades
+   down and kills the inner scroll of every st.container(height=X),
+   which is how the session list and chat messages scroll internally. */
+[data-testid="stMainBlockContainer"] {
+    padding-bottom: 72px !important;
+}
+
+/* Keep the OUTER page from gaining a vertical scrollbar even when a
+   tool result renders a tall transient (e.g. a wide markdown block).
+   We hide the overflow at the window level only - inner containers
+   with their own ``overflow: auto`` (st.container(height=X)) keep
+   their natural scroll. */
+html, body {
+    overflow-y: hidden !important;
+}
+
+/* ============================================================
+   Glossy buttons (lightweight "glass" look, GPU-friendly)
+   --------------------------------------------------------------
+   The earlier version applied ``backdrop-filter: blur()`` to every
+   button on the page, which was repaint-expensive on each rerun and
+   caused a noticeable lag when toggling the session-rail collapse.
+   This version keeps the gradient + inset highlight + soft shadow
+   (visually ~90% of the glass effect) and drops backdrop-filter
+   entirely from bulk buttons. Primary buttons get a stronger shadow
+   so the gloss still reads on first glance.
+   ============================================================ */
+.stButton button {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f0f5ff 100%
+    ) !important;
+    border: 1px solid #dbeafe !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 1px 3px rgba(30, 58, 95, 0.06) !important;
+    color: #1e3a5f !important;
+    font-weight: 500 !important;
+    transition: background 120ms ease, box-shadow 120ms ease,
+                transform 90ms ease !important;
+}
+.stButton button:hover {
+    background: linear-gradient(
+        180deg,
+        #dbeafe 0%,
+        #c7d2fe 100%
+    ) !important;
+    transform: translateY(-1px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95) inset,
+        0 3px 8px rgba(37, 99, 235, 0.15) !important;
+}
+.stButton button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 1px 2px rgba(30, 58, 95, 0.1) !important;
+}
+
+/* Primary (New chat / confirm-delete) keeps a filled blue gloss. */
+.stButton button[kind="primary"] {
+    background: linear-gradient(
+        180deg,
+        #3b82f6 0%,
+        #2563eb 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: white !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 3px 8px rgba(37, 99, 235, 0.28) !important;
+}
+.stButton button[kind="primary"]:hover {
+    background: linear-gradient(
+        180deg,
+        #2563eb 0%,
+        #1d4ed8 100%
+    ) !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4) inset,
+        0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Sidebar nav sits on dark navy - keep a tinted dark-glass version.
+   backdrop-filter is cheap here because there are only ~3 nav buttons. */
+[data-testid="stSidebar"] .stButton button {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(6px);
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] .stButton button:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    transform: translateY(-1px);
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.3) inset,
+        0 3px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+
+/* ============================================================
+   Chip buttons: let long labels wrap instead of truncating
+   Streamlit renders button text inside a <p> with its own
+   nowrap style - override both the button and its child.
+   Session-row buttons still clip + ellipsis via the stricter
+   [data-testid="stColumn"] .stButton button p rule above.
+   ============================================================ */
+.stButton button[data-testid$="welcome_chip_0"],
+.stButton button[data-testid$="welcome_chip_1"],
+.stButton button[data-testid$="welcome_chip_2"],
+.stButton button[data-testid$="welcome_chip_3"],
+.stButton button[data-testid$="welcome_chip_4"],
+.stButton button[data-testid$="welcome_chip_5"],
+.stButton button[data-testid$="welcome_chip_0"] p,
+.stButton button[data-testid$="welcome_chip_1"] p,
+.stButton button[data-testid$="welcome_chip_2"] p,
+.stButton button[data-testid$="welcome_chip_3"] p,
+.stButton button[data-testid$="welcome_chip_4"] p,
+.stButton button[data-testid$="welcome_chip_5"] p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    line-height: 1.3 !important;
+    height: auto !important;
+    min-height: 2.4rem !important;
+}
+
+
+/* ============================================================
+   Fresh-bubble arrival animation
+   Only the latest chat row gets .fresh-bubble, so earlier
+   messages stay still during reruns (no flicker).
+   ============================================================ */
+@keyframes bubble-ease-in {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.chat-row.fresh-bubble {
+    animation: bubble-ease-in 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: both;
+}
+
+
+/* ============================================================
+   Typing bubble (three bouncing dots inside the chat container)
+   Replaces the generic st.spinner that used to render as an empty
+   strip BELOW the chat container.
+   ============================================================ */
+.typing-bubble {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    padding: 0.8rem 1rem !important;
+    min-height: 1.4rem;
+}
+.typing-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748b;
+    opacity: 0.4;
+    animation: typing-bounce 1.2s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes typing-bounce {
+    0%, 70%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    35% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+.typing-row {
+    /* Fade in a hair more subtly than a real bubble so it reads as a
+       status indicator, not a message. */
+    animation: content-ease-in 180ms ease-out;
+}
+
+
+/* ============================================================
+   Model-tier badge in chat footer
+   Tells the user which model actually answered the turn
+   (primary vs fallback vs cross-provider gemini).
+
+   NOTE: Streamlit's markdown renderer wraps our inline HTML in a
+   block-level container by default, which was stacking each span on
+   its own line. We force inline-flex with high specificity + override
+   the parent paragraph wrapper so the row lays out as intended.
+   ============================================================ */
+[data-testid="stMarkdownContainer"] .chat-footer,
+.chat-footer {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    font-size: 0.72rem !important;
+    color: #64748b !important;
+    margin-top: 0.3rem !important;
+    flex-wrap: wrap !important;
+    line-height: 1.4 !important;
+    width: auto !important;
+}
+[data-testid="stMarkdownContainer"] .chat-footer > *,
+.chat-footer > * {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+}
+.chat-footer code {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    padding: 0.05rem 0.4rem !important;
+    border-radius: 4px !important;
+    font-size: 0.7rem !important;
+    font-family: ui-monospace, monospace !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
+}
+.chat-footer .footer-dot {
+    color: #cbd5e1;
+}
+.chat-footer .footer-err {
+    color: #b91c1c;
+    font-weight: 500;
+}
+
+.model-tier-badge {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+}
+.model-tier-badge.tier-primary {
+    background: #d1fae5;
+    color: #065f46 !important;
+}
+.model-tier-badge.tier-primary::before {
+    content: "● ";
+    color: #10b981;
+}
+.model-tier-badge.tier-fallback {
+    background: #fef3c7;
+    color: #92400e !important;
+}
+.model-tier-badge.tier-fallback::before {
+    content: "● ";
+    color: #f59e0b;
+}
+.model-tier-badge.tier-gemini {
+    background: #ffedd5;
+    color: #9a3412 !important;
+}
+.model-tier-badge.tier-gemini::before {
+    content: "● ";
+    color: #ea580c;
+}
+.model-tier-badge.tier-error {
+    background: #fee2e2;
+    color: #991b1b !important;
+}
+.model-tier-badge.tier-unknown {
+    background: #e2e8f0;
+    color: #475569 !important;
+}
+
+
+/* Custom RAG pipeline tier badge - distinct purple so it's obvious at
+   a glance which pipeline answered a given turn. */
+.model-tier-badge.tier-custom {
+    background: #ede9fe;
+    color: #5b21b6 !important;
+}
+.model-tier-badge.tier-custom::before {
+    content: "● ";
+    color: #8b5cf6;
+}
+
+/* "system" tier - a deterministic reply with no LLM involved, e.g. an
+   appointment-approval prompt paused on interrupt(). Calm blue, kept
+   visually distinct from the green/amber/orange fallback-chain colors
+   since nothing here reflects a model switch. */
+.model-tier-badge.tier-system {
+    background: #dbeafe;
+    color: #1e40af !important;
+}
+.model-tier-badge.tier-system::before {
+    content: "● ";
+    color: #3b82f6;
+}
+
+/* "langgraph" tier - the third, LangGraph-based learning pipeline.
+   Teal, distinct from custom_rag's purple and the LangChain agent's
+   green/amber/orange fallback-chain colors. */
+.model-tier-badge.tier-langgraph {
+    background: #ccfbf1;
+    color: #0f766e !important;
+}
+.model-tier-badge.tier-langgraph::before {
+    content: "● ";
+    color: #14b8a6;
+}
+
+/* Route badge - which internal stage of the custom RAG pipeline
+   answered this turn (greeting / faq / tool calling / rejected).
+   Only populated for pipeline="custom_rag" messages; the LangChain
+   agent has no discrete router stage so this is simply absent there. */
+.route-badge {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    border: 1px solid transparent;
+}
+.route-badge.route-greeting {
+    background: #e0f2fe;
+    color: #075985 !important;
+    border-color: #bae6fd;
+}
+.route-badge.route-faq {
+    background: #ecfccb;
+    color: #3f6212 !important;
+    border-color: #d9f99d;
+}
+.route-badge.route-tool-calling {
+    background: #fae8ff;
+    color: #86198f !important;
+    border-color: #f5d0fe;
+}
+.route-badge.route-rejected {
+    background: #fee2e2;
+    color: #991b1b !important;
+    border-color: #fecaca;
+}

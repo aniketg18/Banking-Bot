@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+logs/*.log
+storage/originals/*
+!storage/originals/.gitkeep
+storage/custom_rag_originals/*
+!storage/custom_rag_originals/.gitkeep
+!logs/.gitkeep
+.pytest_cache/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
